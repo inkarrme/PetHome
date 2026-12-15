@@ -1,10 +1,3 @@
---
--- PostgreSQL database dump
---
-
--- Dumped from database version 16.4
--- Dumped by pg_dump version 16.4
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -20,9 +13,6 @@ SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
---
--- Name: pets; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.pets (
     id integer NOT NULL,
@@ -35,9 +25,6 @@ CREATE TABLE public.pets (
 );
 
 
---
--- Name: pets_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.pets_id_seq
     AS integer
@@ -48,29 +35,15 @@ CREATE SEQUENCE public.pets_id_seq
     CACHE 1;
 
 
---
--- Name: pets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.pets_id_seq OWNED BY public.pets.id;
 
 
---
--- Name: pets id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.pets ALTER COLUMN id SET DEFAULT nextval('public.pets_id_seq'::regclass);
 
 
---
--- Name: pets pets_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.pets
     ADD CONSTRAINT pets_pkey PRIMARY KEY (id);
-
-
---
--- PostgreSQL database dump complete
---
 
