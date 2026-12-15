@@ -1,0 +1,13 @@
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+kafka-data/
+kafka_2.13-4.0.0/
+kafka.tgz
+backend_backup_*/
