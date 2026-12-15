@@ -1,10 +1,3 @@
---
--- PostgreSQL database dump
---
-
--- Dumped from database version 16.4
--- Dumped by pg_dump version 16.4
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -20,9 +13,6 @@ SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
---
--- Name: reviews; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.reviews (
     id integer NOT NULL,
@@ -34,9 +24,6 @@ CREATE TABLE public.reviews (
 );
 
 
---
--- Name: reviews_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.reviews_id_seq
     AS integer
@@ -47,37 +34,19 @@ CREATE SEQUENCE public.reviews_id_seq
     CACHE 1;
 
 
---
--- Name: reviews_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.reviews_id_seq OWNED BY public.reviews.id;
 
 
---
--- Name: reviews id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.reviews ALTER COLUMN id SET DEFAULT nextval('public.reviews_id_seq'::regclass);
 
-
---
--- Name: reviews reviews_application_id_key; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.reviews
     ADD CONSTRAINT reviews_application_id_key UNIQUE (application_id);
 
 
---
--- Name: reviews reviews_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
 ALTER TABLE ONLY public.reviews
     ADD CONSTRAINT reviews_pkey PRIMARY KEY (id);
 
-
---
--- PostgreSQL database dump complete
---
 
